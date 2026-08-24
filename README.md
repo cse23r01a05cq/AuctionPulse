@@ -1,131 +1,454 @@
-# ActionPulse – Smart Multi-Category Online Auction Platform
+# AuctionPulse 🚀
 
-ActionPulse is a full-stack, production-grade online auction marketplace built with React (Vite), Express.js, MongoDB (Mongoose), JWT Authentication, and Socket.IO real-time bidding updates.
+### Smart Multi-Category Online Auction Platform
 
----
+AuctionPulse is a full-stack online auction platform that enables users to securely create auctions, discover products, place bids, and manage their auction activities through a centralized web application.
 
-## ⚡ Key Features
-
-- **Multi-Category Asset Marketplace**: Browse and filter auctions across Real Estate, Vehicles, Electronics, Home Appliances, Furniture, Collectibles, Fashion, and Other categories.
-- **Glassmorphism & 3D Visual Styling**: Dark modern theme with responsive layouts, smooth animations, and glowing UI cards.
-- **JWT Authentication & Authorization**: Secure sign up and login with bcrypt password hashing and token protection.
-- **Real-Time Bidding**: Socket.IO dynamic bid updates across live cards and auction detail pages without full page reloads.
-- **Live Countdown Timers**: Precision time-remaining calculation with automatic expiry and bidding disablement.
-- **User Control Dashboard**: Comprehensive analytics (Auctions Created, Active Listings, Total Bids, Auctions Won, Win Success Ratio) and tabbed views.
-- **Favorited Watchlist**: Persisted MongoDB watchlist with instant heart toggling on cards.
-- **User Profile Management**: View participation stats, member since dates, and edit bio/profile details.
-- **In-App Notifications**: Alerts for bid placement, outbid warnings, auction creation, and wins.
+The project is built using the **MERN stack** with **JWT-based authentication**, **RESTful APIs**, and **MongoDB** for persistent data management.
 
 ---
 
-## 📁 Project Structure
+## 📌 Project Overview
 
+Traditional online auction platforms can be complex to manage when users need to create listings, monitor bids, and participate in multiple auctions.
+
+**AuctionPulse** provides a simple and secure platform where users can:
+
+* Create and manage auctions
+* Browse available auction items
+* Participate in bidding
+* Track the highest bid
+* View bidding activity
+* Secure their accounts using authentication
+
+The system follows a **client-server architecture**, with a React frontend communicating with a Node.js/Express backend through REST APIs.
+
+---
+
+## ✨ Key Features
+
+### 👤 User Authentication
+
+* User registration and login
+* JWT-based authentication
+* Protected API routes
+* Secure access to user-specific operations
+
+### 🏷️ Auction Management
+
+* Create new auctions
+* View available auctions
+* View individual auction details
+* Update auction information
+* Delete auctions
+* Manage auction lifecycle
+
+### 💰 Bidding System
+
+* Place bids on auctions
+* Validate bids against the current highest bid
+* Automatically update the highest bid
+* Retrieve bidding history
+* Manage individual bids
+
+### 🗄️ Database Management
+
+* MongoDB for persistent storage
+* Mongoose for schema modeling
+* Structured User, Auction, and Bid collections
+
+### 🔐 Security
+
+* JWT authentication
+* Protected routes
+* Environment variables for sensitive configuration
+* Server-side validation
+* Authentication middleware
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer           | Technologies                      |
+| --------------- | --------------------------------- |
+| Frontend        | React.js, JavaScript, HTML5, CSS3 |
+| Build Tool      | Vite                              |
+| Backend         | Node.js, Express.js               |
+| Database        | MongoDB, Mongoose                 |
+| Authentication  | JSON Web Token (JWT)              |
+| API Testing     | Postman                           |
+| Development     | VS Code, Nodemon                  |
+| Version Control | Git, GitHub                       |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                    ┌─────────────────────┐
+                    │       User          │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   React Frontend    │
+                    │       + Vite        │
+                    └──────────┬──────────┘
+                               │
+                         REST API Requests
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │   Express.js API    │
+                    │      Server         │
+                    └──────────┬──────────┘
+                               │
+                  ┌────────────┼────────────┐
+                  │            │            │
+                  ▼            ▼            ▼
+             Auth/JWT      Controllers    Routes
+                  │            │            │
+                  └────────────┼────────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │      Mongoose       │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │      MongoDB        │
+                    └─────────────────────┘
 ```
-ActionPulse/
+
+---
+
+## 🔄 Application Workflow
+
+```text
+User
+  │
+  ▼
+Register / Login
+  │
+  ▼
+JWT Token Generated
+  │
+  ▼
+Authenticated User
+  │
+  ├──────────────► Browse Auctions
+  │
+  ├──────────────► Create Auction
+  │
+  ├──────────────► Place Bid
+  │
+  └──────────────► Manage Activity
+                         │
+                         ▼
+                  Backend Validation
+                         │
+                         ▼
+                     MongoDB
+                         │
+                         ▼
+                  Updated Response
+                         │
+                         ▼
+                  React Interface
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+AuctionPulse/
+│
 ├── client/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── pages/
 │   │   ├── services/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── index.css
 │   │   ├── App.jsx
 │   │   └── main.jsx
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── server/
 │   ├── controllers/
+│   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── middleware/
 │   ├── config/
 │   ├── server.js
-│   ├── seed.js
-│   ├── .env
 │   └── package.json
 │
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## ⚙️ Environment Setup
+## 🔌 REST API
 
-### 1. Server Configuration (`server/.env`)
+### Authentication
 
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/actionpulse
-JWT_SECRET=actionpulse_super_secret_jwt_key_2026
-CLIENT_URL=http://localhost:5173
+| Method | Endpoint             | Description         |
+| ------ | -------------------- | ------------------- |
+| POST   | `/api/auth/register` | Register a new user |
+| POST   | `/api/auth/login`    | Authenticate user   |
+
+### Auctions
+
+| Method | Endpoint            | Description       |
+| ------ | ------------------- | ----------------- |
+| GET    | `/api/auctions`     | Get all auctions  |
+| GET    | `/api/auctions/:id` | Get auction by ID |
+| POST   | `/api/auctions`     | Create auction    |
+| PUT    | `/api/auctions/:id` | Update auction    |
+| DELETE | `/api/auctions/:id` | Delete auction    |
+
+### Bids
+
+| Method | Endpoint        | Description   |
+| ------ | --------------- | ------------- |
+| POST   | `/api/bids`     | Place a bid   |
+| GET    | `/api/bids`     | Get all bids  |
+| GET    | `/api/bids/:id` | Get bid by ID |
+| DELETE | `/api/bids/:id` | Delete bid    |
+
+---
+
+## 🧩 Core Backend Modules
+
+### Authentication Middleware
+
+The authentication middleware verifies the JWT token attached to protected requests before allowing access to restricted resources.
+
+```text
+Client Request
+      ↓
+Authorization Header
+      ↓
+JWT Verification
+      ↓
+Valid Token?
+   ↙       ↘
+ Yes        No
+  ↓          ↓
+Access     401 Error
+Route
 ```
 
-### 2. Client Configuration (`client/.env`)
+### Bidding Logic
 
-```env
-VITE_API_URL=http://localhost:5000/api
+When a user places a bid:
+
+```text
+Receive Bid
+     ↓
+Authenticate User
+     ↓
+Find Auction
+     ↓
+Check Current Highest Bid
+     ↓
+Validate New Bid
+     ↓
+Save Bid
+     ↓
+Update Highest Bid
+     ↓
+Return Response
+```
+
+This ensures that a bid does not incorrectly overwrite a higher existing bid.
+
+---
+
+## 🗃️ Database Design
+
+### User
+
+```text
+User
+├── name
+├── email
+└── password
+```
+
+### Auction
+
+```text
+Auction
+├── title
+├── description
+├── category
+├── startingPrice
+├── currentHighestBid
+├── seller
+└── auction timing/status
+```
+
+### Bid
+
+```text
+Bid
+├── auction
+├── bidder
+├── amount
+└── timestamp
 ```
 
 ---
 
-## 🚀 Installation & Launch Instructions
+## ⚙️ Installation & Setup
 
-### Prerequisites
-- Node.js (v18+)
-- MongoDB (Running locally on `mongodb://localhost:27017`)
+### 1. Clone the Repository
 
-### Step 1: Install & Seed Server
+```bash
+git clone https://github.com/YOUR-USERNAME/AuctionPulse.git
+
+cd AuctionPulse
+```
+
+### 2. Install Backend Dependencies
+
 ```bash
 cd server
 npm install
-npm run seed
 ```
 
-### Step 2: Start Backend Server
+### 3. Install Frontend Dependencies
+
 ```bash
-npm run dev
-# Server will start on http://localhost:5000
+cd ../client
+npm install
 ```
 
-### Step 3: Install & Start Frontend Client
-In a new terminal window:
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+**Important:** Never upload the `.env` file or database credentials to GitHub.
+
+### 5. Start Backend
+
+```bash
+cd server
+npm run dev
+```
+
+Backend:
+
+```text
+http://localhost:5000
+```
+
+### 6. Start Frontend
+
+Open another terminal:
+
 ```bash
 cd client
-npm install
 npm run dev
-# Frontend will start on http://localhost:5173
+```
+
+Frontend:
+
+```text
+http://localhost:5173
 ```
 
 ---
 
-## 🔑 Demo Test Credentials
+## 🧪 API Testing
 
-| Email | Password | Role |
-| :--- | :--- | :--- |
-| `alex@example.com` | `password123` | Collector & Seller |
-| `sophia@example.com` | `password123` | Active Bidder |
-| `marcus@example.com` | `password123` | Art Trader |
+The backend APIs were tested using **Postman**.
+
+Testing covers:
+
+* User registration
+* User login
+* JWT authentication
+* Protected routes
+* Auction CRUD operations
+* Bid creation
+* Highest-bid updates
+* Bid retrieval
+* Bid deletion
+* Invalid request handling
+* Authentication failures
 
 ---
 
-## 📡 REST API Summary
+## 🔐 Security Practices
 
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User authentication
-- `GET /api/auth/me` - Fetch authenticated user info
-- `GET /api/auctions` - List auctions with search, filter, and sort
-- `GET /api/auctions/:id` - Fetch single auction details
-- `POST /api/auctions` - Create new auction (Auth required)
-- `PUT /api/auctions/:id` - Update owned auction (Auth required)
-- `DELETE /api/auctions/:id` - Delete owned auction (Auth required)
-- `POST /api/bids` - Place a bid (Auth required)
-- `GET /api/bids/:auctionId` - Fetch bid history for an auction
-- `GET /api/bids/my-bids` - Fetch user's placed bids
-- `GET /api/dashboard` - Fetch user analytical statistics
-- `GET /api/watchlist` - Fetch saved watchlist auctions
-- `POST /api/watchlist/:auctionId` - Add auction to watchlist
-- `DELETE /api/watchlist/:auctionId` - Remove auction from watchlist
-- `GET /api/notifications` - Fetch user notifications
+AuctionPulse follows several basic application security practices:
+
+* JWT-based authentication
+* Protected backend routes
+* Password protection
+* Environment-based configuration
+* Server-side request validation
+* MongoDB connection through environment variables
+* Sensitive credentials excluded using `.gitignore`
+
+---
+
+## 📊 Future Enhancements
+
+The platform can be extended with:
+
+* ⚡ Real-time bidding using Socket.IO
+* 💳 Online payment integration
+* 📧 Email notifications
+* 🔔 Outbid and auction-ending notifications
+* 🖼️ Product image uploads
+* 👨‍💼 Admin dashboard
+* 🔎 Advanced search and filtering
+* 📈 Auction analytics
+* 🤖 AI-based auction/product recommendations
+* ☁️ Cloud deployment
+
+---
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+* Full-stack web application development
+* REST API design
+* React component development
+* Node.js and Express.js backend development
+* MongoDB database integration
+* JWT authentication
+* Middleware implementation
+* CRUD operations
+* API testing using Postman
+* Git and GitHub version control
+* Client-server communication
+* Environment variable management
+
+---
+
+## 👩‍💻 Author
+
+**Sathwika Anumula**
+
+B.Tech — Computer Science Engineering
+CMR Institute of Technology, Hyderabad
+
+---
+
+## 📄 License
+
+This project is developed for educational and portfolio purposes.
