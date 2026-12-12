@@ -4,9 +4,9 @@
 \
 \### Smart Multi-Category Online Auction Platform\
 \
-🌐 \*\*Live Website:\*\* [https\://actionpulse-frontend.onrender.com]\(https\://actionpulse-frontend.onrender.com)\
+🌐 \*\*Live Website:\*\* https://actionpulse-frontend.onrender.com/\
 \
-💻 \*\*GitHub Repository:\*\* [AuctionPulse]\(https\://github.com/cse23r01a05cq/AuctionPulse)\
+💻 \*\*GitHub Repository:\*\* (https\://github.com/cse23r01a05cq/AuctionPulse)\
 \
 AuctionPulse is a full-stack online auction platform that enables users to securely create auctions, discover products, place bids, and manage their auction activities through a centralized web application.\
 \
