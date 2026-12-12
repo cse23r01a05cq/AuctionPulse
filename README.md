@@ -4,7 +4,7 @@
 \
 \### Smart Multi-Category Online Auction Platform\
 \
-🌐 \*\*Live Website:\*\* https://actionpulse-frontend.onrender.com/\
+🌐 \*\*Live Website:\*\* https://actionpulse-frontend.onrender.com/
 \
 💻 \*\*GitHub Repository:\*\* (https\://github.com/cse23r01a05cq/AuctionPulse)\
 \
